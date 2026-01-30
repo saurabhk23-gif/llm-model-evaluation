@@ -1,7 +1,15 @@
-import streamlit as st
-import pandas as pd
 import os
 from dotenv import load_dotenv
+
+# --- Load Environment Variables FIRST ---
+# This must happen before importing evaluator, which depends on the keys.
+# Make loading .env file robust by providing an absolute path.
+dotenv_path = os.path.join(os.path.dirname(__file__), '.env')
+if os.path.exists(dotenv_path):
+    load_dotenv(dotenv_path=dotenv_path)
+
+import streamlit as st
+import pandas as pd
 from evaluator import evaluate_models, MODEL_CONFIG
 
 # --- Page Configuration ---
@@ -10,9 +18,6 @@ st.set_page_config(
     page_icon="🤖",
     layout="wide"
 )
-
-# --- Load Environment Variables ---
-load_dotenv()
 
 # --- Helper Functions ---
 def check_api_keys():
@@ -176,8 +181,7 @@ if 'summary_results' in st.session_state and st.session_state['summary_results']
                 
                 # Format numbers for display
                 full_details_df[cost_col_display] = full_details_df[cost_col_display].map(lambda x: f"{currency_symbol}{x:,.8f}")
-                full_details_df["Latency (s)"] = full_details_df["Latency (s)"].map('{:.4f}'.format)
-                
+                full_details_df["Latency (s)"] = full_details_df["Latency (s)"].map('{:.4f}'.format)                
                 # Drop original cost column
                 full_details_df = full_details_df.drop(columns=["Cost ($)"])
                 st.dataframe(full_details_df, use_container_width=True, hide_index=True)
