@@ -1,0 +1,14 @@
+# Environment variables - DO NOT COMMIT THIS
+.env
+
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# User-uploaded data
+*.csv
